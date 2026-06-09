@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Меню для двох</title>
+<style>
+  html, body, #root { margin: 0; padding: 0; min-height: 100%; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+</style>
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect } = React;
+
+const DATA = {"tips": {"weekend": [{"t": "Запечена вівсянка", "d": "Одна форма — на 2 ранки (Пн). У холодильник."}, {"t": "Яєчні маффіни-фріттата", "d": "8–10 шт на 2 ранки (Вт), зберігаються до 4 днів."}, {"t": "Базова курка в духовці", "d": "Велике деко філе/стегон — закриває обіди Пн–Ср за хвилини."}, {"t": "Крупи наперед", "d": "Рис, кіноа й булгур одразу на кілька днів по контейнерах."}, {"t": "Хумус", "d": "Велика порція на перекуси Вт і Пт."}, {"t": "Чіа-пудинг і тісто на панкейки", "d": "Замісити звечора напередодні (Пт і Ср)."}], "freeze": ["Куряче рагу (Чт) — звари подвійну порцію, половину у плоскі контейнери.", "Рибні котлети (Ср) — заморозь сирими, пекти прямо з морозилки +5 хв.", "Курячий суп (Нд) — великий обсяг; без картоплі краще тримає текстуру.", "Запіканка (Пт) — порційні шматки добре переносять заморозку."], "hacks": ["Духовка — м'ясо/риба + овочі на одному деку, активного часу майже немає.", "Маринади (теріякі: соєвий + мед + часник + імбир) тримай готовими в банці.", "Гарнір — з заготовок, лише розігріти.", "Без цибулі смак тримають часник, паприка, орегано, чебрець, лимон, імбир, кунжут."]}, "targets": {"womanKcal": 1550, "manKcal": 2500}, "days": [{"short": "Пн", "name": "Понеділок", "meals": [{"id": "0-breakfast", "type": "breakfast", "typeLabel": "СНІДАНОК", "emoji": "🍎", "name": "Запечена вівсянка з яблуком і корицею", "min": 10, "tag": "солодкий", "total": {"k": 1039, "p": 39, "f": 38, "c": 145}, "w": {"k": 395, "p": 15, "f": 14, "c": 55}, "m": {"k": 644, "p": 24, "f": 23, "c": 90}, "prep": "🧊 Пекти у нд на 2 дні", "ingredients": ["Вівсяні пластівці: 120 г", "Молоко 2,5%: 300 г", "Яйця: 1 шт (~50 г)", "Яблуко: 160 г", "Мед: 30 г", "Волоські горіхи: 26 г"], "steps": ["Розігрій духовку до 180°C. Змішай вівсянку, молоко, яйце, мед, 1 ч.л. кориці й дрібку солі.", "Половину нарізаного кубиком яблука вмішай у суміш, решту виклади зверху, посип подрібненими горіхами.", "Перелий у форму, запікай 25–30 хв до золотистого верху. Будній ранок — розігрій порцію 1–2 хв."], "spices": "кориця, ваніль, дрібка солі"}, {"id": "0-snack", "type": "snack", "typeLabel": "ПЕРЕКУС", "emoji": "🫐", "name": "Грецький йогурт з ягодами, чіа та мигдалем", "min": 5, "tag": null, "total": {"k": 472, "p": 34, "f": 20, "c": 40}, "w": {"k": 179, "p": 13, "f": 8, "c": 15}, "m": {"k": 292, "p": 21, "f": 12, "c": 25}, "prep": null, "ingredients": ["Грецький йогурт 2%: 300 г", "Ягоди (заморож. суміш): 100 г", "Насіння чіа: 15 г", "Мигдаль: 18 г", "Мед: 10 г"], "steps": ["Виклади йогурт, зверху ягоди (можна злегка прогріти), чіа й мигдаль.", "Полий медом, дай постояти 5 хв, щоб чіа набубнявіла."], "spices": "—"}, {"id": "0-lunch", "type": "lunch", "typeLabel": "ОБІД", "emoji": "🍗", "name": "Куряче теріякі з рисом і броколі", "min": 15, "tag": null, "total": {"k": 1345, "p": 120, "f": 36, "c": 132}, "w": {"k": 511, "p": 46, "f": 14, "c": 50}, "m": {"k": 834, "p": 74, "f": 23, "c": 82}, "prep": "🍱 Курку й рис — наперед", "ingredients": ["Куряче філе: 430 г", "Рис, відварений: 340 г", "Броколі: 220 г", "Соєвий соус: 45 г", "Мед: 20 г", "Кунжутна олія: 10 г", "Кунжут: 12 г", "Оливкова олія: 8 г"], "steps": ["Філе наріж смужками. Маринад: соєвий соус, мед, тертий часник та імбир, кунжутна олія — 10 хв.", "Виклади на деко з пергаментом, запікай 200°C 15–18 хв, полий соусом з дека.", "Розігрій рис, броколі — на парі або в духовці поряд 10 хв. Посип кунжутом, додай чорний перець."], "spices": "імбир, часник, чорний перець"}, {"id": "0-dinner", "type": "dinner", "typeLabel": "ВЕЧЕРЯ", "emoji": "🐟", "name": "Запечена тріска з картоплею і салатом", "min": 15, "tag": null, "total": {"k": 1138, "p": 100, "f": 34, "c": 106}, "w": {"k": 433, "p": 38, "f": 13, "c": 40}, "m": {"k": 706, "p": 62, "f": 21, "c": 66}, "prep": null, "ingredients": ["Тріска, філе: 440 г", "Картопля: 420 г", "Оливкова олія: 20 г", "Помідори чері: 160 г", "Огірок: 120 г", "Фета: 40 г", "Хліб цільнозерновий: 50 г"], "steps": ["Картоплю наріж дольками, перемішай з оливковою олією, часником, чебрецем, паприкою, сіллю. Запікай 200°C 25 хв.", "Виклади філе тріски до картоплі, збризни олією та лимоном, запікай ще 12–15 хв.", "Салат: чері, огірок, фета, оливкова олія, лимон, орегано. Хліб подай до риби."], "spices": "чебрець, паприка, орегано, часник"}], "summary": {"w": {"k": 1518, "p": 112, "f": 49, "c": 161}, "m": {"k": 2476, "p": 182, "f": 79, "c": 262}}}, {"short": "Вт", "name": "Вівторок", "meals": [{"id": "1-breakfast", "type": "breakfast", "typeLabel": "СНІДАНОК", "emoji": "🍳", "name": "Яєчні маффіни-фріттата зі шпинатом і помідором", "min": 10, "tag": "ситний", "total": {"k": 831, "p": 53, "f": 47, "c": 48}, "w": {"k": 316, "p": 20, "f": 18, "c": 18}, "m": {"k": 515, "p": 33, "f": 29, "c": 30}, "prep": "🧊 Маффіни наперед (до 4 днів)", "ingredients": ["Яйця: 6 шт (~280 г)", "Шпинат: 80 г", "Помідори чері: 120 г", "Фета: 45 г", "Молоко 2,5%: 60 г", "Оливкова олія: 6 г", "Хліб цільнозерновий: 75 г"], "steps": ["Збий яйця з молоком, сіллю, перцем, дрібкою мускату. Шпинат і чері наріж, фету розкриши.", "Розлий по змащених формочках для маффінів, додай овочі й фету. Запікай 180°C 18–20 хв.", "Будній ранок — розігрій 2 шт + підсушений тост."], "spices": "чорний перець, мускатний горіх, орегано"}, {"id": "1-snack", "type": "snack", "typeLabel": "ПЕРЕКУС", "emoji": "🥕", "name": "Хумус з овочевими паличками і хлібцем", "min": 5, "tag": null, "total": {"k": 471, "p": 19, "f": 17, "c": 66}, "w": {"k": 179, "p": 7, "f": 7, "c": 25}, "m": {"k": 292, "p": 12, "f": 11, "c": 41}, "prep": null, "ingredients": ["Хумус: 150 г", "Морква: 120 г", "Огірок: 100 г", "Хлібці цільнозернові: 45 г"], "steps": ["Моркву й огірок наріж паличками.", "Подавай з хумусом і цільнозерновим хлібцем."], "spices": "—"}, {"id": "1-lunch", "type": "lunch", "typeLabel": "ОБІД", "emoji": "🥗", "name": "Куряча грудка з кіноа і запеченими овочами", "min": 15, "tag": null, "total": {"k": 1352, "p": 124, "f": 37, "c": 128}, "w": {"k": 514, "p": 47, "f": 14, "c": 49}, "m": {"k": 838, "p": 77, "f": 23, "c": 79}, "prep": "🍱 Кіноа наперед", "ingredients": ["Куряче філе: 420 г", "Кіноа, відварена: 510 г", "Кабачок: 150 г", "Солодкий перець: 150 г", "Помідори чері: 120 г", "Оливкова олія: 16 г", "Лимон: 30 г"], "steps": ["Філе натри оливковою олією, часником, паприкою, орегано. Запікай 200°C 18 хв.", "Кабачок, перець і чері збризни олією, запікай поряд 20 хв.", "Подавай з кіноа, збризни лимоном, додай свіжу зелень."], "spices": "паприка, орегано, чебрець, часник"}, {"id": "1-dinner", "type": "dinner", "typeLabel": "ВЕЧЕРЯ", "emoji": "🍜", "name": "Соба з куркою теріякі і кунжутом", "min": 15, "tag": null, "total": {"k": 1311, "p": 119, "f": 27, "c": 158}, "w": {"k": 498, "p": 45, "f": 10, "c": 60}, "m": {"k": 813, "p": 74, "f": 17, "c": 98}, "prep": null, "ingredients": ["Куряче філе: 350 г", "Локшина соба, відварена: 560 г", "Броколі: 150 г", "Морква: 80 г", "Соєвий соус: 45 г", "Мед: 20 г", "Кунжутна олія: 10 г", "Кунжут: 14 г"], "steps": ["Філе наріж, замаринуй у соєвому соусі з медом, часником та імбиром. Запікай 200°C 15 хв.", "Броколі й моркву (соломкою) — на парі 5 хв. Собу відвари 4–5 хв.", "Перемішай локшину, овочі й курку з рештою соусу та кунжутною олією. Посип кунжутом."], "spices": "імбир, часник"}], "summary": {"w": {"k": 1507, "p": 120, "f": 49, "c": 152}, "m": {"k": 2459, "p": 196, "f": 79, "c": 248}}}, {"short": "Ср", "name": "Середа", "meals": [{"id": "2-breakfast", "type": "breakfast", "typeLabel": "СНІДАНОК", "emoji": "🥞", "name": "Вівсяні панкейки з бананом і ягодами", "min": 15, "tag": "солодкий", "total": {"k": 953, "p": 38, "f": 31, "c": 135}, "w": {"k": 362, "p": 15, "f": 12, "c": 51}, "m": {"k": 591, "p": 24, "f": 19, "c": 84}, "prep": "🌙 Тісто замісити звечора", "ingredients": ["Вівсяне борошно: 110 г", "Яйця: 2 шт (~120 г)", "Молоко 2,5%: 150 г", "Банан: 140 г", "Ягоди (заморож. суміш): 100 г", "Мед: 15 г", "Оливкова олія: 5 г"], "steps": ["Збий банан, яйця, молоко, вівсяне борошно, розпушувач і корицю в однорідне тісто.", "Смаж на сухій або трохи змащеній сковороді по 2 хв з боку.", "Подавай з ягодами й медом."], "spices": "кориця, ваніль"}, {"id": "2-snack", "type": "snack", "typeLabel": "ПЕРЕКУС", "emoji": "🍏", "name": "Яблуко, мигдаль і грецький йогурт", "min": 3, "tag": null, "total": {"k": 501, "p": 36, "f": 21, "c": 44}, "w": {"k": 190, "p": 14, "f": 8, "c": 17}, "m": {"k": 311, "p": 22, "f": 13, "c": 27}, "prep": null, "ingredients": ["Яблуко: 180 г", "Мигдаль: 30 г", "Грецький йогурт 2%: 320 г"], "steps": ["Наріж яблуко.", "Подавай з мигдалем і йогуртом."], "spices": "—"}, {"id": "2-lunch", "type": "lunch", "typeLabel": "ОБІД", "emoji": "🍠", "name": "Запечені курячі стегна із солодкою картоплею", "min": 12, "tag": null, "total": {"k": 1306, "p": 100, "f": 55, "c": 109}, "w": {"k": 496, "p": 38, "f": 21, "c": 41}, "m": {"k": 809, "p": 62, "f": 34, "c": 68}, "prep": "🍱 Батч у духовці", "ingredients": ["Куряче стегно (філе б/к): 500 г", "Батат: 470 г", "Солодкий перець: 150 г", "Оливкова олія: 14 г", "Часник: 10 г", "Лимон: 30 г"], "steps": ["Стегна натри олією, часником, паприкою, чебрецем, сіллю.", "Батат і перець наріж, перемішай з олією. Все на деко, запікай 200°C 30 хв.", "Збризни лимоном перед подачею."], "spices": "паприка, копчена паприка, чебрець, часник"}, {"id": "2-dinner", "type": "dinner", "typeLabel": "ВЕЧЕРЯ", "emoji": "🐟", "name": "Запечені рибні котлети з булгуром і салатом", "min": 15, "tag": null, "total": {"k": 1186, "p": 120, "f": 30, "c": 114}, "w": {"k": 451, "p": 46, "f": 12, "c": 43}, "m": {"k": 735, "p": 74, "f": 19, "c": 71}, "prep": "❄️ Морозити сирими", "ingredients": ["Біла риба (хек/мінтай), філе: 540 г", "Яйця: 1 шт (~60 г)", "Вівсяні пластівці: 30 г", "Булгур, відварений: 440 г", "Помідори чері: 150 г", "Огірок: 120 г", "Оливкова олія: 16 г"], "steps": ["Філе подрібни, змішай з яйцем, вівсянкою, часником, кропом, сіллю й перцем. Сформуй котлети.", "Виклади на пергамент, збризни олією, запікай 200°C 20 хв.", "Подавай з булгуром і салатом (чері, огірок, олія, лимон)."], "spices": "кріп, часник, чорний перець"}], "summary": {"w": {"k": 1499, "p": 112, "f": 52, "c": 153}, "m": {"k": 2447, "p": 182, "f": 85, "c": 249}}}, {"short": "Чт", "name": "Четвер", "meals": [{"id": "3-breakfast", "type": "breakfast", "typeLabel": "СНІДАНОК", "emoji": "🥑", "name": "Авокадо-тост із запеченим яйцем", "min": 12, "tag": "ситний", "total": {"k": 696, "p": 32, "f": 35, "c": 66}, "w": {"k": 264, "p": 12, "f": 13, "c": 25}, "m": {"k": 431, "p": 20, "f": 21, "c": 41}, "prep": null, "ingredients": ["Хліб цільнозерновий: 120 г", "Авокадо: 80 г", "Яйця: 3 шт (~150 г)", "Помідори чері: 100 г", "Оливкова олія: 4 г"], "steps": ["Підсуши хліб. Розімни авокадо з лимоном, сіллю, перцем.", "Яйця запечи (180°C 10 хв) або зроби пашот.", "Виклади на тост авокадо, яйце й половинки чері, присип паприкою."], "spices": "чорний перець, паприка, лимон"}, {"id": "3-snack", "type": "snack", "typeLabel": "ПЕРЕКУС", "emoji": "🍯", "name": "Грецький йогурт з медом і волоськими горіхами", "min": 3, "tag": null, "total": {"k": 408, "p": 33, "f": 15, "c": 35}, "w": {"k": 155, "p": 13, "f": 6, "c": 13}, "m": {"k": 253, "p": 21, "f": 9, "c": 22}, "prep": null, "ingredients": ["Грецький йогурт 2%: 340 г", "Волоські горіхи: 12 г", "Мед: 15 г", "Ягоди (заморож. суміш): 80 г"], "steps": ["Йогурт викладай у миску.", "Додай мед, волоські горіхи й ягоди."], "spices": "—"}, {"id": "3-lunch", "type": "lunch", "typeLabel": "ОБІД", "emoji": "🍣", "name": "Сьомга теріякі з рисом і броколі", "min": 12, "tag": null, "total": {"k": 1561, "p": 97, "f": 60, "c": 150}, "w": {"k": 593, "p": 37, "f": 23, "c": 57}, "m": {"k": 968, "p": 60, "f": 37, "c": 93}, "prep": null, "ingredients": ["Сьомга, філе: 370 г", "Рис, відварений: 420 г", "Броколі: 220 г", "Соєвий соус: 40 г", "Мед: 15 г", "Кунжут: 12 г", "Кунжутна олія: 4 г"], "steps": ["Сьомгу збризни соєвим соусом з медом та часником, замаринуй 10 хв.", "Запікай 200°C 12–15 хв. Броколі — поряд на парі/в духовці.", "Подавай з рисом, посип кунжутом, полий соком з дека."], "spices": "імбир, часник"}, {"id": "3-dinner", "type": "dinner", "typeLabel": "ВЕЧЕРЯ", "emoji": "🥘", "name": "Куряче рагу з овочами і хлібом", "min": 15, "tag": null, "total": {"k": 1296, "p": 130, "f": 26, "c": 133}, "w": {"k": 492, "p": 49, "f": 10, "c": 51}, "m": {"k": 803, "p": 81, "f": 16, "c": 82}, "prep": "❄️ Подвійна порція — морозити", "ingredients": ["Куряче філе: 470 г", "Картопля: 380 г", "Морква: 120 г", "Солодкий перець: 120 г", "Зелений горошок (заморож.): 100 г", "Помідори: 150 г", "Оливкова олія: 10 г", "Хліб цільнозерновий: 65 г"], "steps": ["Філе наріж кубиком, обсмаж 3 хв. Додай моркву, перець, горошок, терті помідори, часник і трохи води.", "Туши 20 хв під кришкою. Подавай з хлібом.", "Звари подвійну порцію — половину розклади по контейнерах і заморозь."], "spices": "паприка, чебрець, лавровий лист, часник"}], "summary": {"w": {"k": 1505, "p": 111, "f": 51, "c": 146}, "m": {"k": 2456, "p": 181, "f": 84, "c": 238}}}, {"short": "Пт", "name": "П’ятниця", "meals": [{"id": "4-breakfast", "type": "breakfast", "typeLabel": "СНІДАНОК", "emoji": "🌱", "name": "Чіа-пудинг з ягодами і бананом", "min": 5, "tag": "солодкий", "total": {"k": 740, "p": 36, "f": 25, "c": 99}, "w": {"k": 281, "p": 14, "f": 10, "c": 38}, "m": {"k": 459, "p": 22, "f": 16, "c": 61}, "prep": "🌙 Залити звечора", "ingredients": ["Насіння чіа: 40 г", "Молоко 2,5%: 320 г", "Грецький йогурт 2%: 200 г", "Банан: 150 г", "Ягоди (заморож. суміш): 100 г", "Мед: 18 г"], "steps": ["Звечора: чіа + молоко + йогурт + мед, розмішай і постав у холодильник.", "Зранку додай нарізаний банан і ягоди."], "spices": "ваніль"}, {"id": "4-snack", "type": "snack", "typeLabel": "ПЕРЕКУС", "emoji": "🍅", "name": "Хлібець з хумусом і помідором + йогурт", "min": 4, "tag": null, "total": {"k": 573, "p": 36, "f": 19, "c": 68}, "w": {"k": 218, "p": 14, "f": 7, "c": 26}, "m": {"k": 355, "p": 22, "f": 12, "c": 42}, "prep": null, "ingredients": ["Хлібці цільнозернові: 60 г", "Хумус: 120 г", "Помідори: 100 г", "Грецький йогурт 2%: 200 г"], "steps": ["Намасти хлібці хумусом, поклади скибочки помідора.", "Йогурт подай окремо."], "spices": "чорний перець"}, {"id": "4-lunch", "type": "lunch", "typeLabel": "ОБІД", "emoji": "🧀", "name": "Куряча запіканка з овочами", "min": 15, "tag": null, "total": {"k": 1329, "p": 134, "f": 42, "c": 101}, "w": {"k": 505, "p": 51, "f": 16, "c": 38}, "m": {"k": 824, "p": 83, "f": 26, "c": 62}, "prep": "🧊 Батч на 2 дні / морозити", "ingredients": ["Куряче філе: 440 г", "Картопля: 500 г", "Кабачок: 150 г", "Помідори чері: 150 г", "Молоко 2,5%: 80 г", "Пармезан: 30 г", "Яйця: 1 шт (~50 г)", "Оливкова олія: 15 г"], "steps": ["Філе, картоплю, кабачок і чері наріж. Збий яйце з молоком, пармезаном, сіллю.", "Виклади шарами у форму, залий сумішшю. Запікай 190°C 35 хв.", "Зручно поділити одразу на порційні контейнери."], "spices": "чебрець, мускат, часник, чорний перець"}, {"id": "4-dinner", "type": "dinner", "typeLabel": "ВЕЧЕРЯ", "emoji": "🫒", "name": "Біла риба по-середземноморськи з кускусом", "min": 15, "tag": null, "total": {"k": 1287, "p": 106, "f": 29, "c": 149}, "w": {"k": 489, "p": 40, "f": 11, "c": 57}, "m": {"k": 798, "p": 66, "f": 18, "c": 92}, "prep": null, "ingredients": ["Біла риба (хек/мінтай), філе: 470 г", "Кускус, готовий: 540 г", "Кабачок: 150 г", "Солодкий перець: 150 г", "Помідори чері: 150 г", "Оливкова олія: 22 г", "Лимон: 30 г", "Часник: 8 г"], "steps": ["Кабачок, перець і чері виклади у форму з олією, часником, орегано. Запікай 200°C 12 хв.", "Додай рибу зверху, збризни олією й лимоном, запікай ще 12–15 хв.", "Кускус залий окропом 1:1, накрий на 5 хв, розпуши виделкою."], "spices": "орегано, чебрець, часник, лимонна цедра"}], "summary": {"w": {"k": 1493, "p": 118, "f": 44, "c": 158}, "m": {"k": 2436, "p": 193, "f": 71, "c": 258}}}, {"short": "Сб", "name": "Субота", "meals": [{"id": "5-breakfast", "type": "breakfast", "typeLabel": "СНІДАНОК", "emoji": "🍅", "name": "Шакшука без цибулі", "min": 20, "tag": "ситний", "total": {"k": 856, "p": 48, "f": 45, "c": 65}, "w": {"k": 325, "p": 18, "f": 17, "c": 25}, "m": {"k": 530, "p": 30, "f": 28, "c": 41}, "prep": null, "ingredients": ["Яйця: 5 шт (~250 г)", "Помідори: 350 г", "Солодкий перець: 120 г", "Часник: 10 г", "Оливкова олія: 11 г", "Фета: 30 г", "Хліб цільнозерновий: 85 г"], "steps": ["На олії прогрій часник, додай терті помідори й нарізаний перець, спеції. Туши 10 хв.", "Зроби заглибини, вбий яйця, накрий і готуй 6–8 хв.", "Посип фетою й зеленню. Подавай з хлібом."], "spices": "паприка, зіра, чебрець, часник (без гострого)"}, {"id": "5-snack", "type": "snack", "typeLabel": "ПЕРЕКУС", "emoji": "🍇", "name": "Фруктовий салат з йогуртом і насінням", "min": 5, "tag": null, "total": {"k": 493, "p": 27, "f": 16, "c": 65}, "w": {"k": 187, "p": 10, "f": 6, "c": 25}, "m": {"k": 306, "p": 17, "f": 10, "c": 40}, "prep": null, "ingredients": ["Яблуко: 120 г", "Банан: 100 г", "Ягоди (заморож. суміш): 80 г", "Грецький йогурт 2%: 220 г", "Насіння чіа: 12 г", "Мигдаль: 15 г"], "steps": ["Наріж яблуко й банан, додай ягоди.", "Заправ йогуртом, посип чіа й мигдалем."], "spices": "—"}, {"id": "5-lunch", "type": "lunch", "typeLabel": "ОБІД", "emoji": "🍗", "name": "Запечена курка з картоплею і травами", "min": 15, "tag": null, "total": {"k": 1227, "p": 92, "f": 48, "c": 110}, "w": {"k": 466, "p": 35, "f": 18, "c": 42}, "m": {"k": 761, "p": 57, "f": 30, "c": 68}, "prep": "🍱 Вихідний — запас курки", "ingredients": ["Куряче стегно (філе б/к): 440 г", "Картопля: 540 г", "Морква: 120 г", "Оливкова олія: 12 г", "Часник: 12 г", "Лимон: 30 г"], "steps": ["Стегна й картоплю натри олією, часником, паприкою, розмарином, чебрецем, сіллю. Моркву наріж дольками.", "Запікай 200°C 35–40 хв до рум’яної скоринки.", "Збризни лимоном перед подачею."], "spices": "розмарин, чебрець, паприка, часник"}, {"id": "5-dinner", "type": "dinner", "typeLabel": "ВЕЧЕРЯ", "emoji": "🍤", "name": "Креветки з пастою, лимон і часник", "min": 15, "tag": null, "total": {"k": 1363, "p": 130, "f": 26, "c": 154}, "w": {"k": 518, "p": 49, "f": 10, "c": 58}, "m": {"k": 845, "p": 80, "f": 16, "c": 95}, "prep": null, "ingredients": ["Креветки очищені: 380 г", "Паста, відварена: 450 г", "Помідори чері: 150 г", "Оливкова олія: 14 г", "Часник: 12 г", "Лимон: 30 г", "Пармезан: 25 г"], "steps": ["Відвари пасту. На олії прогрій часник (не до коричневого), додай креветки — 3–4 хв.", "Додай половинки чері, лимонний сік і цедру, пасту й трохи води від пасти.", "Посип пармезаном і петрушкою."], "spices": "часник, лимонна цедра, чорний перець"}], "summary": {"w": {"k": 1496, "p": 113, "f": 52, "c": 150}, "m": {"k": 2442, "p": 184, "f": 84, "c": 244}}}, {"short": "Нд", "name": "Неділя", "meals": [{"id": "6-breakfast", "type": "breakfast", "typeLabel": "СНІДАНОК", "emoji": "🧈", "name": "Запечені сирники з ягодами", "min": 12, "tag": "солодкий", "total": {"k": 1055, "p": 77, "f": 42, "c": 94}, "w": {"k": 401, "p": 29, "f": 16, "c": 36}, "m": {"k": 654, "p": 48, "f": 26, "c": 58}, "prep": null, "ingredients": ["Творог 5%: 250 г", "Яйця: 2 шт (~100 г)", "Вівсяне борошно: 80 г", "Мед: 18 г", "Ягоди (заморож. суміш): 120 г", "Грецький йогурт 2%: 100 г", "Волоські горіхи: 16 г"], "steps": ["Змішай творог, яйце, вівсяне борошно, мед, ваніль і цедру. Сформуй сирники.", "Виклади на пергамент, запікай 190°C 22–25 хв.", "Подавай з ягодами і йогуртом."], "spices": "ваніль, цедра лимона"}, {"id": "6-snack", "type": "snack", "typeLabel": "ПЕРЕКУС", "emoji": "🥤", "name": "Білковий смузі (йогурт, банан, ягоди)", "min": 4, "tag": null, "total": {"k": 501, "p": 28, "f": 18, "c": 61}, "w": {"k": 190, "p": 11, "f": 7, "c": 23}, "m": {"k": 311, "p": 17, "f": 11, "c": 38}, "prep": null, "ingredients": ["Грецький йогурт 2%: 200 г", "Банан: 130 г", "Ягоди (заморож. суміш): 100 г", "Молоко 2,5%: 100 г", "Насіння чіа: 15 г", "Мигдаль: 12 г"], "steps": ["Склади у блендер йогурт, банан, ягоди, молоко, чіа й мигдаль.", "Збий до однорідності."], "spices": "—"}, {"id": "6-lunch", "type": "lunch", "typeLabel": "ОБІД", "emoji": "🌿", "name": "Куряче філе з овочами-гриль і булгуром", "min": 15, "tag": null, "total": {"k": 1107, "p": 110, "f": 30, "c": 107}, "w": {"k": 421, "p": 42, "f": 11, "c": 40}, "m": {"k": 687, "p": 68, "f": 19, "c": 66}, "prep": null, "ingredients": ["Куряче філе: 400 г", "Булгур, відварений: 450 г", "Кабачок: 150 г", "Солодкий перець: 150 г", "Помідори чері: 120 г", "Оливкова олія: 18 г", "Лимон: 30 г"], "steps": ["Філе й овочі (кабачок, перець, чері) натри олією, часником, орегано, паприкою.", "Запікай 200°C 20 хв, в кінці 3 хв режим «гриль» для рум’яності.", "Подавай з булгуром, збризни лимоном."], "spices": "орегано, паприка, чебрець, часник"}, {"id": "6-dinner", "type": "dinner", "typeLabel": "ВЕЧЕРЯ", "emoji": "🍲", "name": "Домашній курячий суп без цибулі + хліб", "min": 15, "tag": null, "total": {"k": 1277, "p": 100, "f": 26, "c": 155}, "w": {"k": 485, "p": 38, "f": 10, "c": 59}, "m": {"k": 792, "p": 62, "f": 16, "c": 96}, "prep": "❄️ Великий обсяг — морозити", "ingredients": ["Куряче філе: 320 г", "Картопля: 300 г", "Морква: 150 г", "Гречка, відварена: 220 г", "Зелений горошок (заморож.): 80 г", "Оливкова олія: 12 г", "Хліб цільнозерновий: 75 г"], "steps": ["Філе залий водою, додай моркву, лавровий лист, перець горошком і часник. Вари 25 хв.", "Додай картоплю й гречку, вари ще 15 хв, посоли. В кінці — зелень.", "Звари більший обсяг — частину розлий по контейнерах і заморозь."], "spices": "лавровий лист, перець горошком, часник, кріп"}], "summary": {"w": {"k": 1497, "p": 120, "f": 44, "c": 158}, "m": {"k": 2443, "p": 195, "f": 72, "c": 258}}}], "shopping": {"total": 48, "categories": [{"title": "М’ясо та риба", "emoji": "🍗", "items": [{"id": "p0", "n": "Куряче філе", "q": "~2.8 кг"}, {"id": "p1", "n": "Куряче стегно (філе б/к)", "q": "~940 г"}, {"id": "p2", "n": "Тріска, філе", "q": "~440 г"}, {"id": "p3", "n": "Сьомга, філе", "q": "~370 г"}, {"id": "p4", "n": "Біла риба (хек/мінтай), філе", "q": "~1.0 кг"}, {"id": "p5", "n": "Креветки очищені", "q": "~380 г"}, {"id": "p6", "n": "Яйця", "q": "21 шт"}]}, {"title": "Молочне", "emoji": "🥛", "items": [{"id": "p7", "n": "Грецький йогурт 2%", "q": "~1.9 кг"}, {"id": "p8", "n": "Молоко 2,5%", "q": "~1.0 кг"}, {"id": "p9", "n": "Творог 5%", "q": "~250 г"}, {"id": "p10", "n": "Фета", "q": "~115 г"}, {"id": "p11", "n": "Пармезан", "q": "~55 г"}]}, {"title": "Крупи, хліб, борошно", "emoji": "🌾", "items": [{"id": "p12", "n": "Рис (сухий)", "q": "~253 г"}, {"id": "p13", "n": "Гречка (суха)", "q": "~73 г"}, {"id": "p14", "n": "Кіноа (суха)", "q": "~170 г"}, {"id": "p15", "n": "Булгур (сухий)", "q": "~318 г"}, {"id": "p16", "n": "Кускус (сухий)", "q": "~200 г"}, {"id": "p17", "n": "Локшина соба (суха)", "q": "~255 г"}, {"id": "p18", "n": "Паста (суха)", "q": "~188 г"}, {"id": "p19", "n": "Вівсяні пластівці", "q": "~150 г"}, {"id": "p20", "n": "Вівсяне борошно", "q": "~190 г"}, {"id": "p21", "n": "Хліб цільнозерновий", "q": "~470 г"}, {"id": "p22", "n": "Хлібці цільнозернові", "q": "~105 г"}]}, {"title": "Овочі", "emoji": "🥦", "items": [{"id": "p23", "n": "Картопля", "q": "~2.1 кг"}, {"id": "p24", "n": "Батат", "q": "~470 г"}, {"id": "p25", "n": "Броколі", "q": "~590 г"}, {"id": "p26", "n": "Шпинат", "q": "~80 г"}, {"id": "p27", "n": "Помідори", "q": "~1.8 кг"}, {"id": "p28", "n": "Огірок", "q": "~340 г"}, {"id": "p29", "n": "Морква", "q": "~590 г"}, {"id": "p30", "n": "Солодкий перець", "q": "~840 г"}, {"id": "p31", "n": "Кабачок", "q": "~600 г"}, {"id": "p32", "n": "Зелений горошок (заморож.)", "q": "~180 г"}, {"id": "p33", "n": "Часник", "q": "~52 г"}, {"id": "p34", "n": "Авокадо", "q": "~80 г"}]}, {"title": "Фрукти та ягоди", "emoji": "🍎", "items": [{"id": "p35", "n": "Яблуко", "q": "~460 г"}, {"id": "p36", "n": "Банан", "q": "~520 г"}, {"id": "p37", "n": "Ягоди (заморож. суміш)", "q": "~680 г"}, {"id": "p38", "n": "Лимон", "q": "~180 г"}]}, {"title": "Горіхи, насіння, олії", "emoji": "🥜", "items": [{"id": "p39", "n": "Волоські горіхи", "q": "~54 г"}, {"id": "p40", "n": "Мигдаль", "q": "~75 г"}, {"id": "p41", "n": "Насіння чіа", "q": "~82 г"}, {"id": "p42", "n": "Кунжут", "q": "~38 г"}, {"id": "p43", "n": "Оливкова олія", "q": "~203 г"}, {"id": "p44", "n": "Кунжутна олія", "q": "~24 г"}]}, {"title": "Бакалія та соуси", "emoji": "🫙", "items": [{"id": "p45", "n": "Хумус", "q": "~270 г"}, {"id": "p46", "n": "Соєвий соус", "q": "~130 г"}, {"id": "p47", "n": "Мед", "q": "~161 г"}]}]}};
+
+const C = {
+  green: "#33503D",
+  greenSoft: "#3E5C49",
+  greenLine: "#4A6B55",
+  bg: "#EEEEE8",
+  card: "#FFFFFF",
+  ink: "#1E2A23",
+  muted: "#8C9189",
+  faint: "#B7BBB3",
+  pill: "#E7E8E1",
+  line: "#EEEEE9",
+  okBg: "#D8E7CD",
+  okTx: "#3C6B33",
+  underBg: "#EBE6C7",
+  underTx: "#7C6B1E",
+  cooked: "#3C6B33",
+};
+
+const hasStore = typeof window !== "undefined" && window.localStorage;
+function loadSet(key) {
+  if (!hasStore) return new Set();
+  try {
+    const v = localStorage.getItem("mealplan_" + key);
+    if (v) return new Set(JSON.parse(v));
+  } catch (e) {}
+  return new Set();
+}
+function saveSet(key, set) {
+  if (!hasStore) return;
+  try { localStorage.setItem("mealplan_" + key, JSON.stringify([...set])); } catch (e) {}
+}
+
+function Chevron({ open }) {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+      style={{ transition: "transform .2s", transform: open ? "rotate(180deg)" : "none" }}>
+      <path d="M6 9l6 6 6-6" stroke={C.faint} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+function Check({ on, color }) {
+  return (
+    <span style={{
+      width: 22, height: 22, borderRadius: 7, flexShrink: 0,
+      border: on ? "none" : `2px solid ${C.faint}`,
+      background: on ? (color || C.cooked) : "transparent",
+      display: "inline-flex", alignItems: "center", justifyContent: "center",
+      transition: "all .15s",
+    }}>
+      {on && (
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+          <path d="M5 13l4 4L19 7" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+function MacroRow({ m, big }) {
+  return (
+    <span style={{ fontSize: big ? 12 : 11.5, color: "rgba(255,255,255,.72)", letterSpacing: .2 }}>
+      Б {m.p} · Ж {m.f} · В {m.c}
+    </span>
+  );
+}
+
+function MealCard({ meal, open, onToggle, cooked, onCook }) {
+  return (
+    <div style={{
+      background: C.card, borderRadius: 18, marginBottom: 10,
+      boxShadow: "0 1px 2px rgba(20,40,30,.05)",
+      border: cooked ? `1px solid ${C.okBg}` : "1px solid transparent",
+      overflow: "hidden",
+    }}>
+      <button onClick={onToggle} aria-expanded={open} style={{
+        width: "100%", background: "none", border: "none", cursor: "pointer",
+        display: "flex", alignItems: "center", gap: 12, padding: "14px 14px", textAlign: "left",
+      }}>
+        <span style={{
+          width: 40, height: 40, borderRadius: 12, background: "#F1F2EC",
+          display: "inline-flex", alignItems: "center", justifyContent: "center",
+          fontSize: 20, flexShrink: 0, opacity: cooked ? .55 : 1,
+        }}>{meal.emoji}</span>
+        <span style={{ flex: 1, minWidth: 0 }}>
+          <span style={{
+            display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap",
+            fontSize: 10.5, fontWeight: 700, color: C.muted, letterSpacing: .6, marginBottom: 3,
+          }}>
+            {meal.typeLabel}
+            <span style={{ color: C.faint }}>· ⏱ {meal.min} ХВ</span>
+            {meal.tag && (
+              <span style={{
+                textTransform: "none", letterSpacing: 0, fontWeight: 600, fontSize: 10,
+                color: C.okTx, background: C.okBg, padding: "1px 7px", borderRadius: 999,
+              }}>{meal.tag}</span>
+            )}
+            {cooked && (
+              <span style={{ color: C.cooked, fontWeight: 700, letterSpacing: 0 }}>✓ приготовлено</span>
+            )}
+          </span>
+          <span style={{
+            display: "block", fontSize: 14.5, fontWeight: 700, color: C.ink, lineHeight: 1.25,
+            textDecoration: cooked ? "line-through" : "none",
+            textDecorationColor: C.faint, opacity: cooked ? .6 : 1,
+          }}>{meal.name}</span>
+          {meal.prep && (
+            <span style={{
+              display: "inline-block", marginTop: 6, fontSize: 10.5, fontWeight: 700,
+              color: "#2C6E7A", background: "#DBEDF1", padding: "2px 9px", borderRadius: 999,
+            }}>{meal.prep}</span>
+          )}
+        </span>
+        <span style={{ textAlign: "right", flexShrink: 0 }}>
+          <span style={{ display: "block", fontSize: 9.5, color: C.faint, fontWeight: 600, letterSpacing: .3 }}>вона / він</span>
+          <span style={{ display: "block", fontSize: 15, fontWeight: 800, color: C.green }}>
+            {meal.w.k} / {meal.m.k}
+          </span>
+          <span style={{ fontSize: 9.5, color: C.faint }}>ккал</span>
+        </span>
+        <Chevron open={open} />
+      </button>
+
+      {open && (
+        <div style={{ padding: "0 16px 16px 16px" }}>
+          <div style={{ height: 1, background: C.line, margin: "2px 0 12px" }} />
+
+          <div style={{ fontSize: 11, fontWeight: 800, color: C.muted, letterSpacing: .6, marginBottom: 7 }}>ІНГРЕДІЄНТИ</div>
+          <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none" }}>
+            {meal.ingredients.map((it, i) => (
+              <li key={i} style={{ fontSize: 13, color: C.ink, padding: "3px 0", display: "flex", gap: 8 }}>
+                <span style={{ color: C.faint }}>•</span><span>{it}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div style={{ fontSize: 11, fontWeight: 800, color: C.muted, letterSpacing: .6, margin: "14px 0 7px" }}>ПРИГОТУВАННЯ</div>
+          <ol style={{ margin: 0, paddingLeft: 0, listStyle: "none", counterReset: "s" }}>
+            {meal.steps.map((s, i) => (
+              <li key={i} style={{ fontSize: 13, color: C.ink, lineHeight: 1.5, padding: "4px 0", display: "flex", gap: 9 }}>
+                <span style={{
+                  flexShrink: 0, width: 19, height: 19, borderRadius: 6, background: "#EEF2EA",
+                  color: C.green, fontSize: 11, fontWeight: 800,
+                  display: "inline-flex", alignItems: "center", justifyContent: "center", marginTop: 1,
+                }}>{i + 1}</span>
+                <span>{s}</span>
+              </li>
+            ))}
+          </ol>
+          <div style={{ fontSize: 12, color: C.muted, marginTop: 10, fontStyle: "italic" }}>
+            Прянощі: {meal.spices}
+          </div>
+
+          <div style={{ display: "flex", gap: 8, marginTop: 14 }}>
+            <div style={{ flex: 1, background: "#F4F5F0", borderRadius: 12, padding: "9px 11px" }}>
+              <div style={{ fontSize: 10.5, color: C.muted, fontWeight: 700 }}>👩 Менша порція</div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: C.ink }}>{meal.w.k} <span style={{ fontSize: 11, fontWeight: 600, color: C.muted }}>ккал</span></div>
+              <div style={{ fontSize: 11, color: C.muted }}>Б {meal.w.p} · Ж {meal.w.f} · В {meal.w.c}</div>
+            </div>
+            <div style={{ flex: 1, background: "#F4F5F0", borderRadius: 12, padding: "9px 11px" }}>
+              <div style={{ fontSize: 10.5, color: C.muted, fontWeight: 700 }}>👨 Більша порція</div>
+              <div style={{ fontSize: 15, fontWeight: 800, color: C.ink }}>{meal.m.k} <span style={{ fontSize: 11, fontWeight: 600, color: C.muted }}>ккал</span></div>
+              <div style={{ fontSize: 11, color: C.muted }}>Б {meal.m.p} · Ж {meal.m.f} · В {meal.m.c}</div>
+            </div>
+          </div>
+
+          <button onClick={onCook} aria-pressed={cooked} style={{
+            width: "100%", marginTop: 12, padding: "11px", borderRadius: 12, cursor: "pointer",
+            border: "none", fontWeight: 700, fontSize: 13.5,
+            background: cooked ? C.okBg : C.green, color: cooked ? C.okTx : "#fff",
+            display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
+          }}>
+            {cooked ? "✓ Приготовлено — зняти відмітку" : "Позначити приготовленим"}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function SummaryCard({ day }) {
+  const t = DATA.targets;
+  const cell = (emoji, label, val, target) => {
+    const diff = val.k - target;
+    const under = diff < -40;
+    const badgeBg = under ? C.underBg : C.okBg;
+    const badgeTx = under ? C.underTx : C.okTx;
+    return (
+      <div style={{ flex: 1, background: C.greenSoft, borderRadius: 16, padding: "14px 14px" }}>
+        <div style={{ fontSize: 12.5, color: "rgba(255,255,255,.85)", fontWeight: 600, marginBottom: 4 }}>{emoji} {label}</div>
+        <div style={{ fontSize: 30, fontWeight: 800, color: "#fff", lineHeight: 1 }}>{val.k}</div>
+        <div style={{ fontSize: 11.5, color: "rgba(255,255,255,.6)", margin: "4px 0 8px" }}>ккал · ціль ~{target}</div>
+        <span style={{
+          display: "inline-block", background: badgeBg, color: badgeTx,
+          fontSize: 11.5, fontWeight: 700, padding: "3px 9px", borderRadius: 999, marginBottom: 9,
+        }}>{diff >= 0 ? "+" : ""}{diff} ккал</span>
+        <div><MacroRow m={val} /></div>
+      </div>
+    );
+  };
+  return (
+    <div style={{ background: C.green, borderRadius: 20, padding: 14, marginTop: 4 }}>
+      <div style={{ color: "#fff", fontWeight: 700, fontSize: 13.5, marginBottom: 11 }}>📊 Підсумок дня</div>
+      <div style={{ display: "flex", gap: 10 }}>
+        {cell("👩", "Вона", day.summary.w, t.womanKcal)}
+        {cell("👨", "Він", day.summary.m, t.manKcal)}
+      </div>
+      <div style={{ fontSize: 11.5, color: "rgba(255,255,255,.65)", marginTop: 11, lineHeight: 1.4 }}>
+        Меню покриває обидві норми без окремих перекусів — більша порція вже дає чоловіку його ~2 550 ккал.
+      </div>
+    </div>
+  );
+}
+
+function ProductsTab({ bought, toggleBought }) {
+  const total = DATA.shopping.total;
+  const done = DATA.shopping.categories.reduce(
+    (a, c) => a + c.items.filter((i) => bought.has(i.id)).length, 0);
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  return (
+    <div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 6 }}>
+        <div style={{ fontSize: 19, fontWeight: 800, color: C.ink }}>Список продуктів</div>
+        <span style={{
+          display: "inline-flex", alignItems: "center", gap: 6, fontSize: 13, fontWeight: 800,
+          color: done === total ? C.okTx : C.muted,
+        }}>
+          <span style={{
+            width: 20, height: 20, borderRadius: 6, background: done === total ? C.cooked : C.pill,
+            display: "inline-flex", alignItems: "center", justifyContent: "center",
+          }}>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13l4 4L19 7" stroke={done === total ? "#fff" : C.faint} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          {done}/{total}
+        </span>
+      </div>
+      <div style={{ height: 6, background: C.pill, borderRadius: 999, overflow: "hidden", marginBottom: 4 }}>
+        <div style={{ width: pct + "%", height: "100%", background: C.green, transition: "width .25s" }} />
+      </div>
+      <div style={{ fontSize: 12.5, color: C.muted, margin: "10px 0 16px" }}>Тицяй на продукт, щоб відмітити куплене 🛒</div>
+
+      {DATA.shopping.categories.map((cat, ci) => (
+        <div key={ci} style={{ marginBottom: 18 }}>
+          <div style={{ fontSize: 14.5, fontWeight: 800, color: C.ink, marginBottom: 8 }}>{cat.emoji} {cat.title}</div>
+          <div style={{ background: C.card, borderRadius: 16, padding: "4px 4px", boxShadow: "0 1px 2px rgba(20,40,30,.05)" }}>
+            {cat.items.map((it, ii) => {
+              const on = bought.has(it.id);
+              return (
+                <button key={it.id} onClick={() => toggleBought(it.id)} aria-pressed={on} style={{
+                  width: "100%", background: "none", border: "none", cursor: "pointer",
+                  display: "flex", alignItems: "center", gap: 12, padding: "11px 12px", textAlign: "left",
+                  borderBottom: ii < cat.items.length - 1 ? `1px solid ${C.line}` : "none",
+                }}>
+                  <Check on={on} />
+                  <span style={{
+                    flex: 1, fontSize: 14, color: on ? C.faint : C.ink,
+                    textDecoration: on ? "line-through" : "none",
+                  }}>{it.n}</span>
+                  <span style={{ fontSize: 13, fontWeight: 600, color: on ? C.faint : C.muted }}>{it.q}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PrepTab() {
+  const tips = DATA.tips;
+  const Section = ({ icon, title, sub, children }) => (
+    <div style={{ marginBottom: 20 }}>
+      <div style={{ fontSize: 15, fontWeight: 800, color: C.ink, marginBottom: 2 }}>{icon} {title}</div>
+      {sub && <div style={{ fontSize: 12, color: C.muted, marginBottom: 9 }}>{sub}</div>}
+      {children}
+    </div>
+  );
+  return (
+    <div>
+      <div style={{ fontSize: 19, fontWeight: 800, color: C.ink, marginBottom: 4 }}>Заготовки наперед</div>
+      <div style={{ fontSize: 12.5, color: C.muted, marginBottom: 16 }}>
+        Будні — до 20 хв активного часу. Більшість роботи робиться раз у вихідний.
+      </div>
+
+      <Section icon="🧊" title="У вихідний (нд, ~1,5–2 год)" sub="Готуєш базу — далі тільки розігріти + гарнір">
+        <div style={{ background: C.card, borderRadius: 16, padding: "4px 4px", boxShadow: "0 1px 2px rgba(20,40,30,.05)" }}>
+          {tips.weekend.map((w, i) => (
+            <div key={i} style={{
+              display: "flex", gap: 11, padding: "11px 12px",
+              borderBottom: i < tips.weekend.length - 1 ? `1px solid ${C.line}` : "none",
+            }}>
+              <span style={{
+                flexShrink: 0, width: 22, height: 22, borderRadius: 7, background: "#EEF2EA", color: C.green,
+                fontSize: 11.5, fontWeight: 800, display: "inline-flex", alignItems: "center", justifyContent: "center",
+              }}>{i + 1}</span>
+              <span>
+                <span style={{ display: "block", fontSize: 13.5, fontWeight: 700, color: C.ink }}>{w.t}</span>
+                <span style={{ display: "block", fontSize: 12.5, color: C.muted, lineHeight: 1.4 }}>{w.d}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      <Section icon="❄️" title="Що морозити" sub="Запас на «лінькуваті» дні">
+        {tips.freeze.map((f, i) => (
+          <div key={i} style={{
+            display: "flex", gap: 10, background: C.card, borderRadius: 14, padding: "11px 12px", marginBottom: 8,
+            boxShadow: "0 1px 2px rgba(20,40,30,.05)", fontSize: 13, color: C.ink, lineHeight: 1.45,
+          }}>
+            <span style={{ color: "#5AA0C2" }}>❄️</span><span>{f}</span>
+          </div>
+        ))}
+      </Section>
+
+      <Section icon="⚡" title="Лайфхаки під будні">
+        <div style={{ background: C.green, borderRadius: 16, padding: "6px 14px" }}>
+          {tips.hacks.map((h, i) => (
+            <div key={i} style={{
+              fontSize: 13, color: "rgba(255,255,255,.92)", lineHeight: 1.45, padding: "9px 0",
+              borderBottom: i < tips.hacks.length - 1 ? "1px solid rgba(255,255,255,.12)" : "none",
+              display: "flex", gap: 9,
+            }}>
+              <span style={{ color: "#A9D69A" }}>•</span><span>{h}</span>
+            </div>
+          ))}
+        </div>
+      </Section>
+    </div>
+  );
+}
+
+function App() {
+  const [tab, setTab] = useState("menu");
+  const [day, setDay] = useState(0);
+  const [openMeal, setOpenMeal] = useState(null);
+  const [bought, setBought] = useState(new Set());
+  const [cooked, setCooked] = useState(new Set());
+
+  useEffect(() => {
+    setBought(loadSet("bought"));
+    setCooked(loadSet("cooked"));
+  }, []);
+
+  const toggleBought = (id) => setBought((p) => {
+    const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); saveSet("bought", n); return n;
+  });
+  const toggleCooked = (id) => setCooked((p) => {
+    const n = new Set(p); n.has(id) ? n.delete(id) : n.add(id); saveSet("cooked", n); return n;
+  });
+  const resetAll = () => {
+    setBought(new Set()); setCooked(new Set());
+    saveSet("bought", new Set()); saveSet("cooked", new Set());
+  };
+
+  const d = DATA.days[day];
+  const cookedCount = DATA.days.reduce((a, dd) => a + dd.meals.filter((m) => cooked.has(m.id)).length, 0);
+
+  const TabBtn = ({ id, label }) => (
+    <button onClick={() => setTab(id)} style={{
+      flex: 1, padding: "11px 0", border: "none", cursor: "pointer", fontWeight: 700, fontSize: 12.5,
+      borderRadius: 13, background: tab === id ? "#fff" : "transparent",
+      color: tab === id ? C.green : "rgba(255,255,255,.85)",
+      boxShadow: tab === id ? "0 1px 3px rgba(0,0,0,.12)" : "none",
+    }}>{label}</button>
+  );
+
+  return (
+    <div style={{ minHeight: "100vh", background: C.bg, display: "flex", justifyContent: "center",
+      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" }}>
+      <div style={{ width: "100%", maxWidth: 470, background: C.bg, minHeight: "100vh" }}>
+
+        {/* Header */}
+        <div style={{ background: C.green, padding: "20px 18px 14px", borderBottomLeftRadius: 22, borderBottomRightRadius: 22 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: 1.4, color: "rgba(255,255,255,.55)", marginBottom: 6 }}>
+            РАЦІОН · ВЕРСІЯ 2
+          </div>
+          <div style={{ fontSize: 27, fontWeight: 800, color: "#fff", marginBottom: 13 }}>Меню для двох 👫</div>
+          <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 16 }}>
+            {[`👩 ${DATA.targets.womanKcal} ккал`, `👨 ${DATA.targets.manKcal} ккал`, "поділ 38 / 62"].map((t, i) => (
+              <span key={i} style={{
+                background: "rgba(255,255,255,.12)", color: "#fff", fontSize: 12.5, fontWeight: 600,
+                padding: "6px 12px", borderRadius: 999,
+              }}>{t}</span>
+            ))}
+          </div>
+          <div style={{ display: "flex", gap: 6, background: "rgba(0,0,0,.16)", padding: 4, borderRadius: 16 }}>
+            <TabBtn id="menu" label="📅 Меню" />
+            <TabBtn id="products" label="🛒 Продукти" />
+            <TabBtn id="prep" label="🧊 Наперед" />
+          </div>
+        </div>
+
+        <div style={{ padding: "16px 16px 40px" }}>
+          {tab === "menu" ? (
+            <>
+              {/* Day pills */}
+              <div style={{ display: "flex", gap: 7, overflowX: "auto", paddingBottom: 6, marginBottom: 8 }}>
+                {DATA.days.map((dd, i) => {
+                  const allCooked = dd.meals.every((m) => cooked.has(m.id));
+                  const sel = i === day;
+                  return (
+                    <button key={i} onClick={() => { setDay(i); setOpenMeal(null); }} style={{
+                      flexShrink: 0, minWidth: 46, padding: "9px 0", borderRadius: 14, border: "none", cursor: "pointer",
+                      fontWeight: 700, fontSize: 14, position: "relative",
+                      background: sel ? C.green : C.pill, color: sel ? "#fff" : C.ink,
+                    }}>
+                      {dd.short}
+                      {allCooked && (
+                        <span style={{ position: "absolute", top: 4, right: 7, fontSize: 9, color: sel ? "#A9D69A" : C.cooked }}>✓</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div style={{ fontSize: 20, fontWeight: 800, color: C.ink, margin: "6px 2px 12px" }}>{d.name}</div>
+
+              {d.meals.map((m) => (
+                <MealCard key={m.id} meal={m}
+                  open={openMeal === m.id}
+                  onToggle={() => setOpenMeal(openMeal === m.id ? null : m.id)}
+                  cooked={cooked.has(m.id)}
+                  onCook={() => toggleCooked(m.id)} />
+              ))}
+
+              <SummaryCard day={d} />
+            </>
+          ) : tab === "products" ? (
+            <ProductsTab bought={bought} toggleBought={toggleBought} />
+          ) : (
+            <PrepTab />
+          )}
+
+          {/* footer */}
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: 22, padding: "0 2px" }}>
+            <span style={{ fontSize: 11.5, color: C.faint }}>
+              Приготовлено {cookedCount}/28 · куплено {bought.size}/{DATA.shopping.total}
+            </span>
+            <button onClick={resetAll} style={{
+              background: "none", border: "none", cursor: "pointer", fontSize: 11.5, color: C.muted,
+              textDecoration: "underline",
+            }}>Скинути відмітки</button>
+          </div>
+          {!hasStore && (
+            <div style={{ fontSize: 11, color: C.faint, marginTop: 8, textAlign: "center" }}>
+              Відмітки зберігаються лише на час сесії в цьому перегляді.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
